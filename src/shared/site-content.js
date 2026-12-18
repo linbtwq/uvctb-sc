@@ -1,4 +1,4 @@
-import { addCollegeStories } from './college-stories.js';
+import { addCollegeStories, addHomeCollegeStories } from './college-stories.js';
 
 const tags = new Set('A ARTICLE ASIDE B BLOCKQUOTE BR BUTTON CAPTION DD DETAILS DIV DL DT EM FIGCAPTION FIGURE H1 H2 H3 H4 H5 H6 HEADER HR I IMG LI NAV OL P SECTION SMALL SPAN STRONG SUMMARY TABLE TBODY TD TH THEAD TR U UL'.split(' '));
 const attrs = new Set('alt aria-hidden aria-label aria-haspopup class data-category data-doc-category data-doc-date data-doc-year data-filter data-limit data-cms-photo data-sr-color data-sr-bg height hidden href id loading rel role src target title type width'.split(' '));
@@ -71,11 +71,19 @@ export function applyDesign(root) {
   }
 }
 
-const quickLinks = '<section class="wrap section" id="quick-links"><h2>Студентська рада</h2><p class="lead">Познайомтеся з командою, перегляньте документи або поділіться ідеєю.</p><div class="quick-links"><a href="#team">Команда ↘</a><a href="documents.html">Документи ↗</a><a href="contact.html">Зворотний зв’язок ↗</a></div></section>';
+const quickLinks = '<section class="wrap section home-resources" id="quick-links"><h2>Корисні посилання</h2><div class="quick-links"><a href="life.html">Студентське життя ↗</a><a href="documents.html">Документи ↗</a><a href="contact.html">Зворотний зв’язок ↗</a><a href="https://svitlo.rixxieq.com/" target="_blank" rel="noopener noreferrer">Світло в Умані ↗</a></div></section>';
 
 export function migrateSiteContent(root, slug, revision) {
   // Доповнюємо лише старі версії. Після публікації редактор може прибрати цей блок.
   if (slug === 'life' && Number(revision || 0) <= 1) addCollegeStories(root);
-  if (slug !== 'index' || revision > 4 || root.querySelector('.quick-links')) return;
-  root.querySelector('.hero')?.after(siteFragment(quickLinks));
+  if (slug !== 'index' || Number(revision || 0) > 11) return;
+  const links = root.querySelector('.quick-links');
+  if (!links) root.querySelector('.hero')?.after(siteFragment(quickLinks));
+  else {
+    links.closest('section')?.classList.add('home-resources');
+    if (!links.querySelector('a[href="https://svitlo.rixxieq.com/"]')) {
+      links.append(siteFragment('<a href="https://svitlo.rixxieq.com/" target="_blank" rel="noopener noreferrer">Світло в Умані ↗</a>'));
+    }
+  }
+  addHomeCollegeStories(root);
 }

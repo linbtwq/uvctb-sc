@@ -129,3 +129,28 @@ h3{font-size:clamp(19px,1.95vw,25px)}
 
 .college-story-source{display:block;margin-top:12px;color:var(--violet);font-weight:750}
 .card .college-photo-contain{object-fit:contain}
+
+.home-page .hero{background:linear-gradient(116deg,var(--purple) 12%,#f9f5ff 100%)}
+.home-page .hero::before{display:none}
+.home-page .hero-content{padding-block:clamp(38px,6vw,76px);gap:clamp(22px,6vw,90px)}
+.home-page .hero .snapshot{padding:0;border:1px solid var(--line);overflow:hidden;transform:none;box-shadow:0 16px 44px #371e591e}
+.home-page .hero .snapshot img{aspect-ratio:1.35;border-radius:0}
+.home-page .hero .collage::before{inset:29px 3px 8px 24px;transform:rotate(4deg);background:var(--violet);opacity:.24}
+.home-page .hero .spark{right:-5px;top:-9px;font-size:clamp(36px,5vw,62px)}
+.home-page .hero .sticker{background:var(--surface);box-shadow:0 6px 18px #21153c26;border:0;transform:none;bottom:12px;right:0}
+.home-page .home-resources{padding-block:clamp(28px,4vw,52px)}
+.home-resources h2{font-size:clamp(25px,3vw,37px);margin-bottom:13px}
+.home-resources .quick-links{grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-resources .quick-links a:last-child{background:var(--purple)}
+.home-college-news .card h3{line-height:1.17}
+@media(max-width:900px){.home-resources .quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.home-resources .quick-links{gap:8px}.home-resources .quick-links>a{font-size:13px;padding:10px}}
+
+.svitlo-dialog{width:min(920px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:var(--radius-panel);background:var(--surface);color:var(--ink);box-shadow:0 28px 76px #1b103d55}
+.svitlo-dialog::backdrop{background:#140a25b8}
+.svitlo-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+.svitlo-dialog-header h2{font-size:clamp(20px,4vw,30px)}
+.svitlo-dialog-header button{min-width:42px;font-size:21px;padding:0}
+.svitlo-dialog>img{width:100%;height:auto;max-height:65dvh;object-fit:contain;background:#101220}
+.svitlo-dialog-actions{display:flex;justify-content:flex-end;padding:12px 16px}
+@media(max-width:500px){.svitlo-dialog-actions .pill{width:100%}}

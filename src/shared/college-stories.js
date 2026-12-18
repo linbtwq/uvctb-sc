@@ -162,3 +162,27 @@ export function addCollegeStories(root) {
     seen.add(link);
   }
 }
+
+export function addHomeCollegeStories(root) {
+  if (root.querySelector('#home-college-news')) return;
+  const general = element('section', 'wrap section home-college-news');
+  general.id = 'home-college-news';
+  const heading = element('div', 'heading');
+  const title = element('h2', '', 'З коледжу');
+  const all = element('a', 'pill', 'Усі новини ↗');
+  all.href = 'life.html#college-news';
+  heading.append(title, all);
+  const cards = element('div', 'grid');
+  const seen = new Set([...root.querySelectorAll('a[href]')].map(link => link.href.toLowerCase()));
+  const featured = stories.filter(story => ['college-news', 'social'].includes(story.sector)
+    && !seen.has(story.url.toLowerCase()));
+  featured.sort((first, second) =>
+    second.date.split('.').reverse().join('-').localeCompare(first.date.split('.').reverse().join('-')));
+  cards.append(...featured.slice(0, 3).map(storyCard));
+  if (!cards.children.length) return;
+  general.append(heading, cards);
+  const resources = root.querySelector('.quick-links')?.closest('section');
+  const insertion = resources || root.querySelector('.hero');
+  if (insertion) insertion.after(general);
+  else root.prepend(general);
+}

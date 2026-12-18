@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),http=require('node:http'),assert=require('node:assert/strict');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = path.resolve(__dirname, '..');
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.jpg':'image/jpeg'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.jpg':'image/jpeg','.webp':'image/webp'};
 const server=http.createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost');
  const file=path.join(root,url.pathname.replace(/^\/uvctb-sc\//,'')||'index.html');
@@ -63,6 +63,12 @@ export const removeNews=async()=>write('list',[]);
   await p.getByText('Зміни опубліковано.',{exact:true}).waitFor();
   await p.goto(base+'index.html');
   await p.getByRole('heading',{name:'Оновлений заголовок',level:1}).waitFor();
+  await p.locator('footer').getByRole('link',{name:/Світло в Умані/}).click();
+  const svitlo = p.getByRole('dialog',{name:'Світло в Умані'});
+  await svitlo.locator('img').evaluate(image => image.decode());
+  assert.equal(await svitlo.getByRole('link',{name:/Перейти на сайт/}).getAttribute('href'),'https://svitlo.rixxieq.com/');
+  await p.keyboard.press('Escape');
+  assert.equal(await svitlo.isVisible(),false);
   await p.goto(base+'cms.html');
   await p.locator('#page-select').selectOption('documents');
   await p.locator('#cms-canvas .doc').first().waitFor();
