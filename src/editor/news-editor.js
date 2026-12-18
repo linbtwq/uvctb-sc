@@ -1,4 +1,4 @@
-import { richFragment, mountRichEditor } from './rich-editor.js';
+import { richFragment, mountRichEditor } from '../shared/rich-editor.js';
 
 const marker = '<!--studrada-rich-->';
 const richTarget = document.querySelector('#rich-body');

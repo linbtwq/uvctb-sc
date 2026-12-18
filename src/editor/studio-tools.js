@@ -1,4 +1,4 @@
-import { cleanSiteHtml, safeSiteUrl, siteFragment } from './site-content.js';
+import { cleanSiteHtml, safeSiteUrl, siteFragment } from '../shared/site-content.js';
 const imagePattern = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
 const mediaId = /^[a-z0-9-]{1,64}$/;
 const keys = ['html', 'brand', 'nav', 'footer'];

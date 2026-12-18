@@ -1,5 +1,5 @@
 import { startRichBody, revealRichBody } from './news-editor.js';
-import { configured, editorAuth, allowed, fetchNews, fetchArticle, saveNews, removeNews } from './firebase-news.js';
+import { configured, editorAuth, allowed, fetchNews, fetchArticle, saveNews, removeNews } from '../firebase/firebase-news.js';
 
 const form = document.querySelector('#editor');
 const fields = form.elements;

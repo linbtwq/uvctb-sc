@@ -1,11 +1,11 @@
 import { drafts, versions } from './studio-storage.js';
 import { exportPage, importPage, diagnose } from './studio-tools.js';
 import { showStudioDialog, commandPalette } from './studio-dialogs.js';
-import { mountRichEditor } from './rich-editor.js';
+import { mountRichEditor } from '../shared/rich-editor.js';
 import { groupControl } from './studio-groups.js';
-import { listSiteRevisions } from './firebase-news.js';
-import { configured, editorAuth, allowed, listSitePages, readSitePage, publishSitePage, deleteSitePage, readSitePhoto } from './firebase-news.js';
-import { cleanSiteHtml, siteFragment, safeSiteUrl, hydrateSitePhotos, applyDesign, migrateSiteContent } from './site-content.js';
+import { listSiteRevisions } from '../firebase/firebase-news.js';
+import { configured, editorAuth, allowed, listSitePages, readSitePage, publishSitePage, deleteSitePage, readSitePhoto } from '../firebase/firebase-news.js';
+import { cleanSiteHtml, siteFragment, safeSiteUrl, hydrateSitePhotos, applyDesign, migrateSiteContent } from '../shared/site-content.js';
 
 const by = id => document.getElementById(id);
 const canvas = by('cms-canvas');
@@ -805,7 +805,7 @@ by('device-open').onclick = () => {
   for (const stylesheet of ['styles.css', 'news.css', 'design.css']) {
     const link = previewDocument.createElement('link');
     link.rel = 'stylesheet';
-    link.href = new URL(stylesheet, location.href).href;
+    link.href = new URL('assets/css/' + stylesheet, location.href).href;
     previewDocument.head.append(link);
   }
   previewDocument.body.append(previewContent);

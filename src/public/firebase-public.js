@@ -1,6 +1,6 @@
 import { mountDirectory } from './site-directory.js';
 import { siteReady } from './site-public.js';
-import { configured, fetchNews, fetchArticle } from './firebase-news.js';
+import { configured, fetchNews, fetchArticle } from '../firebase/firebase-news.js';
 
 function renderSectorFeed(list, records) {
   const sectorLinks = [...document.querySelectorAll('.sector-nav a[href^="#"]')];

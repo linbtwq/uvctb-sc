@@ -1,7 +1,7 @@
 import { mountFeedback } from './site-feedback.js';
 import { mountDirectory } from './site-directory.js';
-import { configured, readSitePage, readSitePhoto } from './firebase-news.js';
-import { siteFragment, siteSlug, hydrateSitePhotos, applyDesign, migrateSiteContent } from './site-content.js';
+import { configured, readSitePage, readSitePhoto } from '../firebase/firebase-news.js';
+import { siteFragment, siteSlug, hydrateSitePhotos, applyDesign, migrateSiteContent } from '../shared/site-content.js';
 
 async function renderSite() {
   if (!configured()) { mountFeedback(document.querySelector('[data-site-page]')); return; }
