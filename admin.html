@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Редактор публікацій · Студентська рада</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="news.css">
+  <script defer src="firebase-config.js"></script>
+  <script defer src="news-common.js"></script>
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap header"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">✳</span><span>Студентська рада<small>УФКТБ УНУ</small></span></a><a class="pill" href="index.html">До сайту ↗</a></div></header>
+<main>
+  <section class="page-hero"><div class="wrap"><div class="eyebrow">Студентська рада</div><h1>Редактор публікацій</h1><p>Увійдіть, щоб редагувати й публікувати матеріали студентської ради.</p></div></section>
+  <section class="wrap section">
+    <div id="auth-panel" class="admin-panel auth-panel">
+      <h2>Вхід для редакторів</h2>
+      <p id="auth-status" class="status" role="status">Відкрийте цю сторінку через адресу сайту, щоб увійти.</p>
+      <div id="login-options" hidden>
+        <button id="google-login" class="pill primary" type="button">Увійти через Google</button>
+        <form id="phone-form" hidden>
+          <label>Номер телефону<input name="phone" type="tel" autocomplete="tel" placeholder="+380…" required></label>
+          <p class="phone-notice">Для входу Google перевірить введений номер телефону.</p><button class="pill" type="submit">Отримати SMS</button>
+        </form>
+        <form id="code-form" hidden>
+          <label>Код із SMS<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+          <button class="pill primary" type="submit">Підтвердити код</button>
+        </form>
+        <div id="captcha"></div>
+      </div>
+      <button id="sign-out" class="pill" type="button" hidden>Вийти</button>
+    </div>
+  </section>
+  <div class="wrap admin-layout section" id="admin-workspace" hidden>
+    <div class="admin-panel">
+      <h2>Опубліковані матеріали</h2>
+      <button id="refresh-news" type="button" class="pill">Оновити список</button>
+      <p class="status" id="library-status" role="status"></p>
+      <ul class="record-list" id="records"></ul>
+    </div>
+    <form id="editor" class="admin-panel">
+      <h2 id="editor-title">Нова публікація</h2>
+      <div class="admin-fields">
+        <label>Тип публікації<select name="type"><option value="news">Новина</option><option value="announcement">Оголошення</option></select></label>
+        <label>Дата<input name="date" type="date" required></label>
+      </div>
+      <label>Заголовок<input name="title" maxlength="120" required></label>
+      <label>Короткий опис для картки<textarea name="summary" rows="2" maxlength="280" required></textarea></label>
+      <label>Повний текст<textarea name="body" rows="9" maxlength="35000" required placeholder="Щоб почати новий абзац, залиште порожній рядок."></textarea></label>
+      <label>Фотографії<input name="upload" type="file" accept="image/*" multiple aria-describedby="photo-help"></label>
+      <p id="photo-help">До 8 фотографій. Перша буде обкладинкою. Редактор автоматично стисне зображення.</p>
+      <ol id="photo-list" class="admin-photos"></ol>
+      <p id="editor-status" class="status" role="status"></p>
+      <div class="admin-actions">
+        <button class="pill primary" type="submit">Опублікувати</button>
+        <button class="pill" id="preview-news" type="button">Передперегляд</button>
+        <button class="pill" id="new-record" type="button">Нова публікація</button>
+      </div>
+    </form>
+  </div>
+</main>
+<dialog id="preview-dialog" class="article-dialog" aria-label="Передперегляд">
+  <form method="dialog"><button class="pill" type="submit">Закрити ×</button></form>
+  <div id="preview-content"></div>
+</dialog>
+</body>
+</html>
+
+

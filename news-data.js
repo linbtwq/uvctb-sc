@@ -1,0 +1,1 @@
+window.COUNCIL_NEWS = [];

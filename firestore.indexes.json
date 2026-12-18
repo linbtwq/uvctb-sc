@@ -1,0 +1,8 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "councilNews", "fieldPath": "cover", "indexes": [] },
+    { "collectionGroup": "councilNews", "fieldPath": "body", "indexes": [] },
+    { "collectionGroup": "photos", "fieldPath": "source", "indexes": [] }
+  ]
+}
