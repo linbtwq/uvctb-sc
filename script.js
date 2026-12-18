@@ -15,25 +15,24 @@ document.addEventListener('keydown', event => {
 });
 nav.addEventListener('click', closeMenu);
 
-const filters = document.querySelectorAll('.filter');
-const stories = document.querySelectorAll('[data-category]');
-filters.forEach(button => {
-  button.addEventListener('click', () => {
-    filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
-    stories.forEach(story => {
-      story.hidden = button.dataset.filter !== 'all' && story.dataset.category !== button.dataset.filter;
+document.addEventListener('click', event => {
+  const filter = event.target.closest('[data-filter]');
+  if (filter) {
+    document.querySelectorAll('[data-filter]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button === filter));
     });
-  });
-});
-
-const viewer = document.querySelector('.viewer');
-document.querySelectorAll('.gallery-item').forEach(button => {
-  button.addEventListener('click', () => {
-    const thumbnail = button.querySelector('img');
-    const fullImage = viewer.querySelector('img');
-    fullImage.src = thumbnail.src;
-    fullImage.alt = thumbnail.alt;
-    viewer.querySelector('p').textContent = thumbnail.alt;
-    viewer.showModal();
-  });
+    document.querySelectorAll('[data-category]').forEach(story => {
+      story.hidden = filter.dataset.filter !== 'all' && story.dataset.category !== filter.dataset.filter;
+    });
+  }
+  const gallery = event.target.closest('.gallery-item');
+  const viewer = document.querySelector('.viewer');
+  if (!gallery || !viewer) return;
+  const thumbnail = gallery.querySelector('img[src]');
+  if (!thumbnail) return;
+  const full = viewer.querySelector('img');
+  full.src = thumbnail.src;
+  full.alt = thumbnail.alt;
+  viewer.querySelector('p').textContent = thumbnail.alt;
+  viewer.showModal();
 });

@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Редактор публікацій · Студентська рада</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=32">
   <link rel="stylesheet" href="news.css">
   <script defer src="firebase-config.js"></script>
   <script defer src="news-common.js"></script>
   <script type="module" src="admin.js"></script>
+  <link rel="stylesheet" href="design.css">
 </head>
 <body>
 <header class="top"><div class="wrap header"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">✳</span><span>Студентська рада<small>УФКТБ УНУ</small></span></a><a class="pill" href="index.html">До сайту ↗</a></div></header>
@@ -30,6 +31,7 @@
         </form>
         <div id="captcha"></div>
       </div>
+      <p id="cms-link" hidden><a class="pill primary" href="cms.html">Редактор усього сайту ↗</a></p>
       <button id="sign-out" class="pill" type="button" hidden>Вийти</button>
     </div>
   </section>
@@ -46,9 +48,13 @@
         <label>Тип публікації<select name="type"><option value="news">Новина</option><option value="announcement">Оголошення</option></select></label>
         <label>Дата<input name="date" type="date" required></label>
       </div>
+      <label>Сектор<input name="sector" list="sectors" maxlength="80" placeholder="За потреби"></label>
+      <datalist id="sectors"><option value="Навчальний"><option value="Культурно-масовий"><option value="Спортивний"><option value="Інформаційний"><option value="Волонтерський та соціальний"></datalist>
       <label>Заголовок<input name="title" maxlength="120" required></label>
       <label>Короткий опис для картки<textarea name="summary" rows="2" maxlength="280" required></textarea></label>
       <label>Повний текст<textarea name="body" rows="9" maxlength="35000" required placeholder="Щоб почати новий абзац, залиште порожній рядок."></textarea></label>
+      <button class="filter" id="toggle-rich" type="button" aria-pressed="false">Форматувати текст</button><div id="rich-body" hidden></div>
+      <div class="admin-fields"><label>Розмір картки<select name="cardSize"><option value="standard">Стандартна</option><option value="compact">Компактна</option><option value="wide">Широка</option></select></label><label>Зовнішня стаття<input name="externalUrl" type="url" maxlength="400" placeholder="https://…"></label></div><label class="inline-check"><input name="pinned" type="checkbox"> Закріпити вгорі стрічки</label>
       <label>Фотографії<input name="upload" type="file" accept="image/*" multiple aria-describedby="photo-help"></label>
       <p id="photo-help">До 8 фотографій. Перша буде обкладинкою. Редактор автоматично стисне зображення.</p>
       <ol id="photo-list" class="admin-photos"></ol>
@@ -67,5 +73,3 @@
 </dialog>
 </body>
 </html>
-
-

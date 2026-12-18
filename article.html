@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#e4d9ff">
   <meta name="description" content="Студентська рада УФКТБ УНУ. Події коледжу, команда студентського самоврядування та документи.">
   <title>Публікація · Студентська рада УФКТБ УНУ</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=32">
+  <link rel="stylesheet" href="cms.css?v=31">
   <script defer src="script.js"></script>
   <link rel="stylesheet" href="news.css">
   <script defer src="news-data.js"></script>
@@ -14,19 +15,19 @@
   <script defer src="news-public.js"></script>
   <script defer src="firebase-config.js"></script>
   <script type="module" src="firebase-public.js"></script>
+  <link rel="stylesheet" href="design.css">
 </head>
 <body>
 <a class="skip" href="#main">До основного вмісту</a>
 <header class="top"><div class="header wrap">
-  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">✳</span><span>Студентська рада<small>УФКТБ УНУ</small></span></a>
+  <a class="brand" href="index.html"><span class="brand" data-site-brand><span class="mark" aria-hidden="true">✳</span><span>Студентська рада<small>УФКТБ УНУ</small></span></span></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Меню <span aria-hidden="true">☰</span></button>
-  <nav id="navigation" class="nav" aria-label="Основна навігація"><a href="index.html">Головна</a><a href="life.html">Студентське життя</a><a href="team.html">Наша команда</a><a href="documents.html">Документи</a><a href="contact.html">Зворотний зв’язок ↗</a></nav>
+  <nav id="navigation" class="nav" aria-label="Основна навігація"><div data-site-nav><a href="index.html">Головна</a><a href="life.html">Студентське життя</a><a href="documents.html">Документи</a><a href="contact.html">Зворотний зв’язок ↗</a></div><a class="editor-login" href="cms.html?page=article">Кабінет редактора ↗</a></nav>
 </div></header>
-<main id="main"><div class="wrap article-page">
+<main id="main" data-site-page><div class="wrap article-page">
   <a class="pill" href="life.html">← До новин</a>
   <div id="article-content" class="public-article"><h1>Публікація недоступна</h1><p>Перевірте посилання або поверніться до списку новин.</p></div>
 </div></main>
-<footer class="foot"><div class="wrap"><span>© 2026 Студентська рада УФКТБ УНУ</span><a href="https://uatk.ck.ua/" target="_blank" rel="noopener">Сайт коледжу ↗</a></div></footer>
+<footer class="foot"><div class="wrap" data-site-footer><span>© 2026 Студентська рада УФКТБ УНУ</span><a href="https://uatk.ck.ua/" target="_blank" rel="noopener">Сайт коледжу ↗</a></div></footer>
 </body>
 </html>
-

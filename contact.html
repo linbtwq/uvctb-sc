@@ -6,21 +6,22 @@
   <meta name="theme-color" content="#e4d9ff">
   <meta name="description" content="Студентська рада УФКТБ УНУ. Події коледжу, команда студентського самоврядування та документи.">
   <title>Зворотний зв’язок · Студентська рада УФКТБ УНУ</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=32">
+  <link rel="stylesheet" href="cms.css?v=31">
   <script defer src="script.js"></script>
+  <script defer src="firebase-config.js"></script>
+  <script type="module" src="site-public.js?v=32"></script>
+  <link rel="stylesheet" href="design.css">
 </head>
 <body>
 <a class="skip" href="#main">До основного вмісту</a>
 <header class="top"><div class="header wrap">
-  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">✳</span><span>Студентська рада<small>УФКТБ УНУ</small></span></a>
+  <a class="brand" href="index.html"><span class="brand" data-site-brand><span class="mark" aria-hidden="true">✳</span><span>Студентська рада<small>УФКТБ УНУ</small></span></span></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Меню <span aria-hidden="true">☰</span></button>
-  <nav id="navigation" class="nav" aria-label="Основна навігація"><a href="index.html">Головна</a><a href="life.html">Студентське життя</a><a href="team.html">Наша команда</a><a href="documents.html">Документи</a><a href="contact.html" aria-current="page">Зворотний зв’язок ↗</a></nav>
+  <nav id="navigation" class="nav" aria-label="Основна навігація"><div data-site-nav><a href="index.html">Головна</a><a href="life.html">Студентське життя</a><a href="documents.html">Документи</a><a href="contact.html" aria-current="page">Зворотний зв’язок ↗</a></div><a class="editor-login" href="cms.html?page=contact">Кабінет редактора ↗</a></nav>
 </div></header>
-<main id="main"><section class="page-hero"><div class="wrap"><div class="eyebrow">Студентська рада</div><h1>Зворотний зв’язок</h1><p>Запропонуйте ідею для коледжу</p></div></section>
-<section class="wrap section"><div class="card contact"><h2>Пропозиція заходу</h2>
-<p>Щоб запропонувати захід, опишіть його мету, для кого він і яка підтримка потрібна.</p>
-<p>Форма звернень буде доступна після підтвердження офіційного каналу.</p>
-<div class="actions"><a class="pill" href="team.html">Познайомитися з командою <span aria-hidden="true">↗</span></a></div></div></section></main>
-<footer class="foot"><div class="wrap"><span>© 2026 Студентська рада УФКТБ УНУ</span><a href="https://uatk.ck.ua/" target="_blank" rel="noopener">Сайт коледжу ↗</a></div></footer>
+<main id="main" data-site-page><section class="page-hero feedback-hero"><div class="wrap"><div class="eyebrow">Студентська рада · Зворотний зв’язок</div><h1>Твій голос має значення.</h1><p>Запропонуй ідею, поділися думкою або допоможи зробити життя коледжу кращим.</p><div class="actions"><a class="pill primary" href="#feedback-form">Поділитися ідеєю ↓</a></div></div></section>
+<section class="wrap section feedback-layout"><aside class="feedback-guide"><div class="eyebrow">Твоя ініціатива</div><h2>Від ідеї до дії</h2><p>Розкажи, що хочеш змінити. Студентська рада розгляне твою пропозицію.</p><ol class="feedback-steps"><li><strong>01 · Запропонуй</strong><p>Опиши ідею або захід.</p></li><li><strong>02 · Розкажи деталі</strong><p>Зазнач, яка допомога потрібна.</p></li><li><strong>03 · Надішли</strong><p>За бажанням залиш контакт для уточнень.</p></li></ol><a class="feedback-external" href="https://docs.google.com/forms/d/e/1FAIpQLSfxNAOgHSi-uI-S_qrKEQJCO50IjbT-zufMgjDSt1gOh6ZMoQ/viewform" target="_blank" rel="noopener noreferrer">Відкрити форму окремо ↗</a></aside><div class="feedback-panel" id="feedback-form"><h2>Поділися своєю ідеєю</h2><p>Заповни форму нижче.</p><div class="feedback-embed"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfxNAOgHSi-uI-S_qrKEQJCO50IjbT-zufMgjDSt1gOh6ZMoQ/viewform" target="_blank" rel="noopener noreferrer">Перейти до форми ↗</a></div></div></section></main>
+<footer class="foot"><div class="wrap" data-site-footer><span>© 2026 Студентська рада УФКТБ УНУ</span><a href="https://uatk.ck.ua/" target="_blank" rel="noopener">Сайт коледжу ↗</a></div></footer>
 </body>
 </html>

@@ -10,7 +10,7 @@ function validNewsRecord(record) {
 }
 
 function sortNews(records) {
-  return [...records].sort((first, second) => second.date.localeCompare(first.date));
+  return [...records].sort((first, second) => Number(Boolean(second.pinned)) - Number(Boolean(first.pinned)) || second.date.localeCompare(first.date));
 }
 
 function newsElement(tag, className, content) {
@@ -30,7 +30,7 @@ function newsImage(source, alt = '') {
 
 function newsMeta(record) {
   const [year, month, day] = record.date.split('-');
-  return day + '.' + month + '.' + year + ' · ' + newsCategories[record.type];
+  return day + '.' + month + '.' + year + ' · ' + newsCategories[record.type] + (record.sector ? ' · ' + record.sector : '');
 }
 
 function newsArticle(record) {
@@ -41,7 +41,21 @@ function newsArticle(record) {
     article.append(newsImage(record.photos[0], record.title));
   }
   const text = newsElement('div', 'article-text');
-  record.body.split(/\n\s*\n/).forEach(paragraph => text.append(newsElement('p', '', paragraph)));
+  const marker = '<!--studrada-rich-->';
+  if (record.body.startsWith(marker)) {
+    import('./rich-editor.js').then(({ richFragment }) => {
+      text.replaceChildren(richFragment(record.body.slice(marker.length)));
+    }).catch(() => { text.textContent = 'Не вдалося відобразити форматований текст.'; });
+  } else {
+    record.body.split(/\n\s*\n/).forEach(paragraph => text.append(newsElement('p', '', paragraph)));
+  }
+  if (typeof record.externalUrl === 'string' && /^https?:\/\//i.test(record.externalUrl)) {
+    const link = newsElement('a', 'pill', 'Відкрити матеріал на іншому сайті ↗');
+    link.href = record.externalUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    article.append(link);
+  }
   article.append(text);
   if (record.photos.length > 1) {
     const gallery = newsElement('div', 'grid two article-gallery');
@@ -52,13 +66,16 @@ function newsArticle(record) {
 }
 
 function newsCard(record) {
-  const card = newsElement('a', 'card');
+  const size = ['compact','standard','wide'].includes(record.cardSize) ? record.cardSize : 'standard';
+  const card = newsElement('a', 'card news-' + size);
+  if (record.sector) card.dataset.category = record.sector;
   card.href = 'article.html?id=' + encodeURIComponent(record.id);
   const photo = newsElement('div', 'photo');
   photo.append(record.photos.length ? newsImage(record.photos[0]) : newsElement('div', 'art', '✳'));
   if (!record.photos.length) photo.setAttribute('aria-hidden', 'true');
   const body = newsElement('div', 'card-body');
   body.append(newsElement('div', 'meta', newsMeta(record)), newsElement('h3', '', record.title), newsElement('p', '', record.summary));
+  if (record.pinned) body.prepend(newsElement('p', 'news-pinned', 'Закріплено'));
   card.append(photo, body);
   return card;
 }
@@ -71,4 +88,3 @@ function listedNews(records) {
     return true;
   }));
 }
-

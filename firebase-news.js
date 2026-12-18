@@ -90,3 +90,78 @@ export async function removeNews(record) {
     }
   });
 }
+
+export async function readSitePage(id) {
+  if (!/^[a-z0-9-]{1,50}$/.test(id)) return null;
+  const { db, firestore: f } = await database();
+  const snapshot = await f.getDoc(f.doc(db, 'sitePages', id));
+  return snapshot.exists() ? snapshot.data() : null;
+}
+
+export async function listSitePages() {
+  const { db, firestore: f } = await database();
+  const snapshot = await f.getDocs(f.collection(db, 'sitePages'));
+  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+}
+
+export async function publishSitePage(id, page, pendingPhotos) {
+  const { db, firestore: f } = await database();
+  const reference = f.doc(db, 'sitePages', id);
+  await f.runTransaction(db, async transaction => {
+    const previous = (await transaction.get(reference)).data();
+    if ((previous?.revision || 0) !== page.revision) {
+      throw new Error('Цю сторінку вже змінив інший редактор. Відкрийте актуальну версію.');
+    }
+    if (previous) transaction.set(f.doc(reference, 'revisions', crypto.randomUUID()), { page: previous, at: f.serverTimestamp(), mode: 'replace' });
+    transaction.set(reference, { ...page, revision: page.revision + 1 });
+    for (const [photoId, source] of pendingPhotos) {
+      transaction.set(f.doc(db, 'sitePhotos', photoId), { source });
+    }
+  });
+}
+
+export async function deleteSitePage(id, revision) {
+  const { db, firestore: f } = await database();
+  const ref = f.doc(db, 'sitePages', id);
+  await f.runTransaction(db, async transaction => {
+    const snapshot = await transaction.get(ref);
+    if ((snapshot.data()?.revision || 0) !== revision) {
+      throw new Error('Сторінку вже змінив інший редактор.');
+    }
+    if (snapshot.exists()) transaction.set(f.doc(ref, 'revisions', crypto.randomUUID()), { page: snapshot.data(), at: f.serverTimestamp(), mode: 'delete' });
+    transaction.delete(ref);
+  });
+}
+
+const photoCache = new Map();
+
+export async function readSitePhoto(id) {
+  if (!/^[a-z0-9-]{1,64}$/.test(id)) return '';
+  if (!photoCache.has(id)) {
+    photoCache.set(id, database().then(async ({ db, firestore: f }) => {
+      const snapshot = await f.getDoc(f.doc(db, 'sitePhotos', id));
+      const source = snapshot.data()?.source;
+      return typeof source === 'string' && /^data:image\/jpeg;base64,[\w+/=]+$/.test(source) ? source : '';
+    }).catch(error => {
+      photoCache.delete(id);
+      throw error;
+    }));
+  }
+  return photoCache.get(id);
+}
+
+export async function siteNewsCount() {
+  const { db, firestore: f } = await database();
+  const count = await f.getCountFromServer(f.collection(db, 'councilNews'));
+  return count.data().count;
+}
+
+export async function listSiteRevisions(id) {
+  const { db, firestore: f } = await database();
+  const reference = f.collection(db, 'sitePages', id, 'revisions');
+  const result = await f.getDocs(f.query(reference, f.orderBy('at', 'desc'), f.limit(20)));
+  return result.docs.map(snapshot => {
+    const version = snapshot.data();
+    return { page: version.page, at: version.at?.toDate().toISOString(), kind: version.mode };
+  });
+}

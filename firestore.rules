@@ -28,7 +28,12 @@ service cloud.firestore {
     function article() {
       let d = request.resource.data;
       return d.keys().hasAll(['title','summary','body','date','type','cover','photoCount','revision'])
-        && d.keys().hasOnly(['title','summary','body','date','type','cover','photoCount','revision'])
+        && d.keys().hasOnly(['title','summary','body','date','type','cover','photoCount','revision','sector','cardSize','pinned','externalUrl'])
+        && d.get('sector','') is string && d.get('sector','').size() <= 80
+        && d.get('cardSize','standard') in ['standard','compact','wide']
+        && d.get('pinned',false) is bool
+        && d.get('externalUrl','') is string && d.get('externalUrl','').size() <= 400
+        && (d.get('externalUrl','') == '' || d.get('externalUrl','').matches('^https?://[^ ]+
         && d.title is string && d.title.size() > 0 && d.title.size() <= 120
         && d.summary is string && d.summary.size() > 0 && d.summary.size() <= 280
         && d.body is string && d.body.size() > 0 && d.body.size() <= 35000
@@ -46,6 +51,93 @@ service cloud.firestore {
     match /editorPhones/{number} {
       allow get: if signedInBy('phone')
         && request.auth.token.get('phone_number', null) == number;
+    }
+    function sitePage(d) {
+      return d.keys().hasAll(['title','html','revision'])
+        && d.keys().hasOnly(['title','html','revision','brand','nav','footer'])
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 160
+        && d.html is string && d.html.size() <= 235000
+        && d.revision is int && d.revision > 0
+        && d.get('brand','') is string && d.get('brand','').size() <= 30000
+        && d.get('nav','') is string && d.get('nav','').size() <= 50000
+        && d.get('footer','') is string && d.get('footer','').size() <= 50000;
+    }
+    match /sitePages/{id} {
+      allow read: if true;
+      allow create, update: if editor() && id.matches('^[a-z0-9-]{1,50}$') && sitePage(request.resource.data);
+      allow delete: if editor() && id.matches('^custom-[a-z0-9-]+$');
+      match /revisions/{revisionId} {
+        allow read: if editor();
+        allow create: if editor()
+          && request.resource.data.keys().hasOnly(['page','at','mode'])
+          && request.resource.data.page is map && sitePage(request.resource.data.page)
+          && request.resource.data.at == request.time
+          && request.resource.data.mode in ['replace','delete'];
+      }
+    }
+    match /sitePhotos/{id} {
+      allow get: if true;
+      allow create: if editor() && id.matches('^[a-z0-9-]{1,64}$')
+        && request.resource.data.keys().hasOnly(['source']) && photo(request.resource.data.source);
+    }
+    match /councilNews/{id} {
+      allow read: if true;
+      allow create, update: if editor() && article() && id.matches('^[a-z0-9-]{1,64}$');
+      allow delete: if editor();
+      match /photos/{index} {
+        allow read: if exists(/databases/$(database)/documents/councilNews/$(id));
+        allow create, update: if editor()
+          && request.resource.data.keys().hasOnly(['index','source'])
+          && index.matches('^[1-7]$')
+          && request.resource.data.index is int
+          && request.resource.data.index >= 1 && request.resource.data.index <= 7
+          && photo(request.resource.data.source);
+        allow delete: if editor();
+      }
+    }
+  }
+}
+
+
+))
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 120
+        && d.summary is string && d.summary.size() > 0 && d.summary.size() <= 280
+        && d.body is string && d.body.size() > 0 && d.body.size() <= 35000
+        && d.type in ['news','announcement']
+        && d.date is string && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.photoCount is int && d.photoCount >= 0 && d.photoCount <= 8
+        && ((d.photoCount == 0 && d.cover == '') || (d.photoCount > 0 && photo(d.cover)))
+        && d.revision is int && d.revision > 0;
+    }
+    match /editorEmails/{email} {
+      allow get: if signedInBy('google.com')
+        && request.auth.token.get('email_verified', false) == true
+        && request.auth.token.get('email', null) == email;
+    }
+    match /editorPhones/{number} {
+      allow get: if signedInBy('phone')
+        && request.auth.token.get('phone_number', null) == number;
+    }
+    function sitePage() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['title','html','revision'])
+        && d.keys().hasOnly(['title','html','revision','brand','nav','footer'])
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 160
+        && d.html is string && d.html.size() <= 235000
+        && d.revision is int && d.revision > 0
+        && d.get('brand','') is string && d.get('brand','').size() <= 30000
+        && d.get('nav','') is string && d.get('nav','').size() <= 50000
+        && d.get('footer','') is string && d.get('footer','').size() <= 50000;
+    }
+    match /sitePages/{id} {
+      allow read: if true;
+      allow create, update: if editor() && id.matches('^[a-z0-9-]{1,50}$') && sitePage();
+      allow delete: if editor() && id.matches('^custom-[a-z0-9-]+$');
+    }
+    match /sitePhotos/{id} {
+      allow get: if true;
+      allow create: if editor() && id.matches('^[a-z0-9-]{1,64}$')
+        && request.resource.data.keys().hasOnly(['source']) && photo(request.resource.data.source);
     }
     match /councilNews/{id} {
       allow read: if true;

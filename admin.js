@@ -1,3 +1,4 @@
+import { startRichBody, revealRichBody } from './news-editor.js';
 import { configured, editorAuth, allowed, fetchNews, fetchArticle, saveNews, removeNews } from './firebase-news.js';
 
 const form = document.querySelector('#editor');
@@ -24,6 +25,10 @@ function readForm() {
   return {
     id: editingId,
     type: fields.type.value,
+    sector: fields.sector.value.trim(),
+    cardSize: fields.cardSize.value,
+    pinned: fields.pinned.checked,
+    externalUrl: fields.externalUrl.value.trim(),
     date: fields.date.value,
     title: fields.title.value.trim(),
     summary: fields.summary.value.trim(),
@@ -60,10 +65,15 @@ function loadForm(record) {
   revision = record?.revision || 0;
   form.querySelector('[type=submit]').textContent = editingId ? 'Зберегти зміни' : 'Опублікувати';
   fields.type.value = record?.type || 'news';
+  fields.sector.value = record?.sector || '';
   fields.date.value = record?.date || today();
   fields.title.value = record?.title || '';
   fields.summary.value = record?.summary || '';
   fields.body.value = record?.body || '';
+  fields.cardSize.value = record?.cardSize || 'standard';
+  fields.pinned.checked = record?.pinned || false;
+  fields.externalUrl.value = record?.externalUrl || '';
+  revealRichBody();
   photos = [...(record?.photos || [])];
   editorStatus.textContent = '';
   document.querySelector('#editor-title').textContent = record ? 'Редагування публікації' : 'Нова публікація';
@@ -206,6 +216,10 @@ fields.upload.addEventListener('change', async () => {
 function checkedForm() {
   if (busy || !form.reportValidity()) return;
   const record = readForm();
+  if (record.externalUrl && !/^https?:\/\//i.test(record.externalUrl)) {
+    editorStatus.textContent = 'Вкажіть зовнішнє посилання з https:// або http://.';
+    return;
+  }
   if (!validNewsRecord({ ...record, id: 'preview' })) {
     editorStatus.textContent = 'Заповніть заголовок, опис, текст і дату.';
     return;
@@ -276,6 +290,7 @@ window.addEventListener('beforeunload', event => {
   event.returnValue = '';
 });
 
+startRichBody();
 loadForm();
 startAuth();
 
@@ -311,6 +326,7 @@ async function startAuth() {
   api.onAuthStateChanged(api.auth, async user => {
     const check = ++authCheck;
     workspace.hidden = true;
+    document.querySelector('#cms-link').hidden = true;
     editorReady = false;
     options.hidden = Boolean(user);
     logout.hidden = !user;
@@ -335,6 +351,7 @@ async function startAuth() {
       }
       editorReady = true;
       workspace.hidden = false;
+      document.querySelector('#cms-link').hidden = false;
       status.textContent = 'Вхід виконано: ' + (user.email || user.phoneNumber);
       await refreshRecords();
     } catch (error) {
@@ -409,4 +426,3 @@ async function startAuth() {
     }
   });
 }
-

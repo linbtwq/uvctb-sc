@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#e4d9ff">
   <meta name="description" content="Студентська рада УФКТБ УНУ. Події коледжу, команда студентського самоврядування та документи.">
   <title>Студентська рада УФКТБ УНУ</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=32">
+  <link rel="stylesheet" href="cms.css?v=31">
   <script defer src="script.js"></script>
   <link rel="stylesheet" href="news.css">
   <script defer src="news-data.js"></script>
@@ -14,23 +15,24 @@
   <script defer src="news-public.js"></script>
   <script defer src="firebase-config.js"></script>
   <script type="module" src="firebase-public.js"></script>
+  <link rel="stylesheet" href="design.css">
 </head>
 <body>
 <a class="skip" href="#main">До основного вмісту</a>
 <header class="top"><div class="header wrap">
-  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">✳</span><span>Студентська рада<small>УФКТБ УНУ</small></span></a>
+  <a class="brand" href="index.html"><span class="brand" data-site-brand><span class="mark" aria-hidden="true">✳</span><span>Студентська рада<small>УФКТБ УНУ</small></span></span></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Меню <span aria-hidden="true">☰</span></button>
-  <nav id="navigation" class="nav" aria-label="Основна навігація"><a href="index.html" aria-current="page">Головна</a><a href="life.html">Студентське життя</a><a href="team.html">Наша команда</a><a href="documents.html">Документи</a><a href="contact.html">Зворотний зв’язок ↗</a></nav>
+  <nav id="navigation" class="nav" aria-label="Основна навігація"><div data-site-nav><a href="index.html" aria-current="page">Головна</a><a href="life.html">Студентське життя</a><a href="documents.html">Документи</a><a href="contact.html">Зворотний зв’язок ↗</a></div><a class="editor-login" href="cms.html?page=index">Кабінет редактора ↗</a></nav>
 </div></header>
-<main id="main">
+<main id="main" data-site-page>
 <section class="hero"><div class="wrap hero-content">
  <div><div class="eyebrow">УФКТБ УНУ · Студентське самоврядування</div>
  <h1>Студентська<br><span>рада.</span></h1>
  <p>Представляємо інтереси студентів і допомагаємо втілювати ініціативи коледжу.</p>
- <div class="actions"><a class="pill primary" href="life.html">Студентське життя <span aria-hidden="true">↗</span></a><a class="pill" href="team.html">Знайомство з командою <span aria-hidden="true">↗</span></a></div></div>
+ <div class="actions"><a class="pill primary" href="life.html">Студентське життя <span aria-hidden="true">↗</span></a><a class="pill" href="#team">Знайомство з командою <span aria-hidden="true">↗</span></a></div></div>
  <div class="collage"><div class="snapshot"><img src="assets/source-2-0.jpg" alt="Студентське життя УФКТБ УНУ"></div><span class="spark" aria-hidden="true">✳</span><span class="sticker">Умань, Україна</span></div>
 </div></section>
-<div class="ribbon"><div class="wrap"><span>Студентські ініціативи</span><b aria-hidden="true">✳</b><span>Події коледжу</span><b aria-hidden="true">✳</b><span>Самоврядування</span></div></div>
+<section class="wrap section"><h2>Студентська рада</h2><p class="lead">Тут можна познайомитися з командою, переглянути документи й запропонувати свою ідею.</p><div class="quick-links"><a href="#team">Команда <span aria-hidden="true">↘</span></a><a href="documents.html">Документи <span aria-hidden="true">↗</span></a><a href="contact.html">Поділитися ідеєю <span aria-hidden="true">↗</span></a></div></section><div class="ribbon"><div class="wrap"><span>Студентські ініціативи</span><b aria-hidden="true">✳</b><span>Події коледжу</span><b aria-hidden="true">✳</b><span>Самоврядування</span></div></div>
 <section class="wrap section" hidden>
   <div class="heading"><div><p class="eyebrow">Від студентської ради</p><h2>Новини та оголошення</h2></div><a class="pill" href="life.html#publication-list">Усі публікації ↗</a></div>
   <div id="publication-list" class="grid" data-limit="3"></div>
@@ -52,8 +54,26 @@
    <div class="photo"><img src="assets/source-5-2.jpg" alt="" loading="lazy"></div>
    <div class="card-body"><div class="meta">03 грудня 2026　·　Освіта</div><h3><span class="arrow" aria-hidden="true">↗</span>Економічна олімпіада</h3></div>
  </a></div></section>
-<section class="wrap section"><div class="callout"><div><h2>Є ідея для коледжу?</h2><p>Розкажіть про задум, аудиторію та підтримку, яка потрібна.</p></div><a class="pill" href="contact.html">Зворотний зв’язок <span aria-hidden="true">↗</span></a></div></section></main>
-<footer class="foot"><div class="wrap"><span>© 2026 Студентська рада УФКТБ УНУ</span><a href="https://uatk.ck.ua/" target="_blank" rel="noopener">Сайт коледжу ↗</a></div></footer>
+<section class="wrap section"><div class="callout"><div><h2>Є ідея для коледжу?</h2><p>Розкажіть про задум, аудиторію та підтримку, яка потрібна.</p></div><a class="pill" href="contact.html">Зворотний зв’язок <span aria-hidden="true">↗</span></a></div></section><section id="team" class="page-hero"><div class="wrap"><div class="eyebrow">2026–2027 навчальний рік</div><h1>Команда студентської ради</h1></div></section>
+<section class="wrap section"><div class="heading"><div><h2>Керівництво</h2></div></div><div class="grid"><article class="card person"><div class="photo person-photo"><img alt="Портрет учасника" loading="lazy"><div class="art" aria-hidden="true">СД</div></div>
+   <div class="card-body"><h3>Софія Діденко</h3><div class="meta">Група Ф16</div><strong>Голова студентської ради</strong><p>Займається танцями й цікавиться літературою.</p></div></article><article class="card person"><div class="photo"><img src="assets/page1-2-1.jpg" alt="Софія Картунова" loading="lazy"></div>
+   <div class="card-body"><h3>Софія Картунова</h3><div class="meta">Група П27</div><strong>Заступник голови студентської ради</strong><p>Любить прогулянки й уже чотири роки грає в баскетбол. Має чорного кота на ім’я Томас.</p></div></article><article class="card person"><div class="photo"><img src="assets/page1-2-2.jpg" alt="Елізабет Коваленко" loading="lazy"></div>
+   <div class="card-body"><h3>Елізабет Коваленко</h3><div class="meta">Група П110</div><strong>Секретар</strong><p>Любить читати, займатися творчістю, відкривати нове й активно проводити вільний час.</p></div></article></div></section>
+<section class="wrap section"><div class="heading"><div><h2>Відповідальні за сектори</h2></div></div><div class="grid"><article class="card person"><div class="photo"><img src="assets/page1-5-0.jpg" alt="Софія Даценко" loading="lazy"></div>
+   <div class="card-body"><h3>Софія Даценко</h3><div class="meta">Група Ф310</div><strong>Відповідальна за культурно-масовий сектор</strong><p>Любить подорожувати Україною та цікавиться мистецтвом.</p></div></article><article class="card person"><div class="photo"><img src="assets/page1-5-1.jpg" alt="Дмитро Костюк" loading="lazy"></div>
+   <div class="card-body"><h3>Дмитро Костюк</h3><div class="meta">Група К26</div><strong>Відповідальний за навчальний сектор</strong><p>Любить футбол і прогулянки на природі.</p></div></article><article class="card person"><div class="photo"><img src="assets/page1-5-2.jpg" alt="Владислав Форостяний" loading="lazy"></div>
+   <div class="card-body"><h3>Владислав Форостяний</h3><div class="meta">Група А21</div><strong>Відповідальний за спортивний сектор</strong><p>Обожнює спорт та любить тварин.</p></div></article><article class="card person"><div class="photo"><img src="assets/page1-6-0.jpg" alt="Артем Шутовський" loading="lazy"></div>
+   <div class="card-body"><h3>Артем Шутовський</h3><div class="meta">Група П49</div><strong>Відповідальний за інформаційний сектор</strong><p>Любить музику і все, що пов&#39;язано з технологіями.</p></div></article><article class="card person"><div class="photo person-photo"><img alt="Портрет учасника" loading="lazy"><div class="art" aria-hidden="true">АГ</div></div>
+   <div class="card-body"><h3>Анастасія Гершун</h3><div class="meta">Група О29</div><strong>Відповідальна за волонтерський та соціальний сектор</strong><p>Любить малювати й танцювати.</p></div></article></div></section>
+<section class="wrap section"><div class="heading"><div><h2>Члени студентської ради</h2></div></div><div class="grid"><article class="card person"><div class="photo person-photo"><img alt="Портрет учасника" loading="lazy"><div class="art" aria-hidden="true">КВ</div></div>
+   <div class="card-body"><h3>Крістіна Васільєва</h3><div class="meta">Група О120</div><p>Відкрита до нового. Її найбільше захоплення — фотографія.</p></div></article><article class="card person"><div class="photo person-photo"><img alt="Портрет учасника" loading="lazy"><div class="art" aria-hidden="true">КП</div></div>
+   <div class="card-body"><h3>Крістіна Пилявська</h3><div class="meta">Група П48</div><p>Займається волейболом і прагне постійно розширювати свій кругозір, цікавлячись різноманітними темами.</p></div></article><article class="card person"><div class="photo"><img src="assets/page1-9-2.jpg" alt="Денис Рубис" loading="lazy"></div>
+   <div class="card-body"><h3>Денис Рубис</h3><div class="meta">Група Е25</div><p>Займається спортом.</p></div></article><article class="card person"><div class="photo"><img src="assets/page1-10-0.jpg" alt="Тетяна Новак" loading="lazy"></div>
+   <div class="card-body"><h3>Тетяна Новак</h3><div class="meta">Група О15</div><p>Займається співом і драматургією.</p></div></article><article class="card person"><div class="photo"><img src="assets/page1-10-1.jpg" alt="Вікторія Базилевич" loading="lazy"></div>
+   <div class="card-body"><h3>Вікторія Базилевич</h3><div class="meta">Група Ф16</div><p>Любить читати й грати у волейбол.</p></div></article><article class="card person"><div class="photo person-photo"><img alt="Портрет учасника" loading="lazy"><div class="art" aria-hidden="true">АБ</div></div>
+   <div class="card-body"><h3>Арсеній Бовкун</h3><div class="meta">Група Е25</div><p>Захоплюється фалеристикою.</p></div></article><article class="card person"><div class="photo"><img src="assets/page1-11-0.jpg" alt="Артем Кісіль" loading="lazy"></div>
+   <div class="card-body"><h3>Артем Кісіль</h3><div class="meta">Група А11</div><p>Займається веслуванням.</p></div></article><article class="card person"><div class="photo"><img src="assets/page1-11-1.jpg" alt="Андрій Гиренко" loading="lazy"></div>
+   <div class="card-body"><h3>Андрій Гиренко</h3><div class="meta">Група П28</div><p>Підтримує всі ідеї та любить навчатися новому.</p></div></article></div></section></main>
+<footer class="foot"><div class="wrap" data-site-footer><span>© 2026 Студентська рада УФКТБ УНУ</span><a href="https://uatk.ck.ua/" target="_blank" rel="noopener">Сайт коледжу ↗</a></div></footer>
 </body>
 </html>
-
