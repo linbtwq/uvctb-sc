@@ -28,7 +28,6 @@ async function renderSite() {
   }
   if (page && root) {
     root.replaceChildren(siteFragment(page.html));
-    migrateSiteContent(root, slug, page.revision);
     if (page.title) document.title = page.title;
   }
   for (const a of document.querySelectorAll('[data-site-nav] a')) {
@@ -40,6 +39,7 @@ async function renderSite() {
   }
   // Опис сектора має бути перед новинами, зокрема у старих публікаціях CMS.
   if(slug==='life') for(const section of root.querySelectorAll('#study,#culture,#sports,#information,#social,#dorm')){const grid=section.querySelector(':scope > .grid');if(grid)for(const lead of section.querySelectorAll(':scope > p.lead'))grid.before(lead);}
+  if (root) migrateSiteContent(root, slug, page?.revision);
   if (slug === 'contact') mountFeedback(root);
   if (slug === 'documents') mountDirectory(root, slug);
   applyDesign(document);

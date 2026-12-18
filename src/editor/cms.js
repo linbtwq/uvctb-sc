@@ -91,7 +91,6 @@ function renderEditor() {
   pageTitle.value = page.title;
   shellPart.value = activePart;
   canvas.replaceChildren(siteFragment(isShell ? page[activePart] : page.html));
-  migrateSiteContent(canvas, currentId, page.revision);
   applyDesign(canvas);
   if(currentId==='life') normalizeLife(canvas);
   refreshItems(null);
@@ -120,6 +119,12 @@ async function openPage(id) {
     if (!authorized) return;
     currentId = id;
     page = updated;
+    if (id !== 'shell') {
+      const draft = document.createElement('div');
+      draft.append(siteFragment(page.html));
+      migrateSiteContent(draft, id, page.revision);
+      page.html = draft.innerHTML;
+    }
     activePart = 'brand';
     pageSelect.value = id;
     photos.clear();
@@ -186,12 +191,20 @@ function selectItem(node) {
   renderInspector(node);
   mountSelectionText(node, text && !specialized);
   mountGroupControls(node);
-  by('selection-help').textContent = node ? labelFor(node) : 'Натисніть на текст, фото або картку праворуч.';
+  const editableSelection = Boolean(text || photo || link || specialized);
+  by('selection-help').textContent = editableSelection ? labelFor(node)
+    : node ? 'Виберіть текст, фото або картку всередині цього блока.'
+      : 'Виберіть, що хочете змінити на сторінці.';
+  by('selection-empty').hidden = editableSelection;
+  const operations = by('cms-inspector').querySelector('.inspector-operations');
+  operations.hidden = !movable;
+  operations.open = !isMobileEditor();
 }
 
 function changed(target = selected) {
   modified = true;
   refreshItems(target);
+  if (target && isMobileEditor()) showInspectorPanel('edit');
   markDraggable();
   record();
 }
@@ -217,7 +230,7 @@ canvas.addEventListener('click', event => {
   if (event.target.closest('[contenteditable=true]')) return;
   const node = event.target.closest('.doc,.person,a.card') || event.target.closest('img') || event.target.closest('.photo')?.querySelector('img') || event.target.closest(editable);
   selectItem(canvas.contains(node) ? node : null);
-  if (selected && matchMedia('(max-width: 850px)').matches) workspace.classList.add('sr-inspector-open');
+  if (selected && isMobileEditor()) openMobileInspector('edit');
 });
 by('item-text').addEventListener('input', event => {
   selected.textContent = event.target.value;
@@ -666,8 +679,38 @@ function openPhotoDialog(target){photoTarget=target; populatePhotoLibrary(target
 by('photo-confirm').onclick=async()=>{if(busy)return;const file=by('photo-file').files[0],url=by('photo-url').value.trim();const reuse=libraryPhotos[Number(by('photo-library').value)];const error=by('photo-error');if(!file&&!reuse&&(!url||!safeSiteUrl(url,true))){error.textContent='Оберіть файл або введіть коректне посилання.';return;}busy=true;by('photo-confirm').disabled=true;try{const source=file?await compressPhoto(file,Number(by('photo-rotation').value)):(reuse?.src||url);const probe=new Image();probe.src=source;await probe.decode();if(photoTarget&&!canvas.contains(photoTarget))throw Error('Фото більше не існує.');const img=photoTarget||document.createElement('img');img.alt=by('photo-description').value;img.loading='lazy';if(file){const id=crypto.randomUUID();photos.set(id,source);img.dataset.cmsPhoto=id;}else if(reuse?.dataset.cmsPhoto) img.dataset.cmsPhoto=reuse.dataset.cmsPhoto; else delete img.dataset.cmsPhoto;img.src=source;if(!photoTarget){const figure=document.createElement('figure');figure.className='sr-added-photo';figure.append(img);const unit=moveUnit(selected);if(unit?.parentElement===canvas)unit.after(figure);else canvas.append(figure);}by('photo-dialog').close();changed(img);}catch(e){error.textContent='Не вдалося завантажити фото: '+errorText(e);}finally{busy=false;by('photo-confirm').disabled=false;}};
 function chooseSector(){const list=by('sector-choice');list.replaceChildren();for(const section of canvas.querySelectorAll(sectors)){const b=document.createElement('button');b.textContent=section.querySelector('h2')?.textContent||section.id;b.onclick=()=>{by('sector-dialog').close();addNews(section);};list.append(b);}by('sector-dialog').showModal();}
 // На телефоні панель налаштувань відкривається окремо від полотна.
-by('mobile-inspector').onclick=()=>workspace.classList.toggle('sr-inspector-open');
-by('mobile-close').onclick=()=>workspace.classList.remove('sr-inspector-open');
+function isMobileEditor() {
+  return matchMedia('(max-width: 850px)').matches;
+}
+
+function showInspectorPanel(panel) {
+  const inspector = by('cms-inspector');
+  inspector.dataset.panel = panel;
+  for (const button of inspector.querySelectorAll('.inspector-switch [data-inspector-panel]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.inspectorPanel === panel));
+  }
+  if (isMobileEditor()) inspector.scrollTop = 0;
+}
+
+function openMobileInspector(panel) {
+  workspace.classList.add('sr-inspector-open');
+  showInspectorPanel(panel);
+}
+
+function closeMobileInspector() {
+  workspace.classList.remove('sr-inspector-open');
+}
+
+by('mobile-inspector').onclick = () => {
+  if (workspace.classList.contains('sr-inspector-open')) closeMobileInspector();
+  else openMobileInspector(selected ? 'edit' : 'add');
+};
+by('mobile-close').onclick = closeMobileInspector;
+by('select-on-canvas').onclick = closeMobileInspector;
+by('cms-inspector').addEventListener('click', event => {
+  const choice = event.target.closest('[data-inspector-panel]');
+  if (choice) showInspectorPanel(choice.dataset.inspectorPanel);
+});
 
 // Палітра застосовується до наявних блоків без зміни структури сторінки.
 const presets=[['Лавандова','lavender'],['Океан','ocean'],['Шавлія','sage'],['Монохром','mono'],['Початкова','']];

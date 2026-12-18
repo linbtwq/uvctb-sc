@@ -1,3 +1,5 @@
+import { addCollegeStories } from './college-stories.js';
+
 const tags = new Set('A ARTICLE ASIDE B BLOCKQUOTE BR BUTTON CAPTION DD DETAILS DIV DL DT EM FIGCAPTION FIGURE H1 H2 H3 H4 H5 H6 HEADER HR I IMG LI NAV OL P SECTION SMALL SPAN STRONG SUMMARY TABLE TBODY TD TH THEAD TR U UL'.split(' '));
 const attrs = new Set('alt aria-hidden aria-label aria-haspopup class data-category data-doc-category data-doc-date data-doc-year data-filter data-limit data-cms-photo data-sr-color data-sr-bg height hidden href id loading rel role src target title type width'.split(' '));
 
@@ -73,6 +75,7 @@ const quickLinks = '<section class="wrap section" id="quick-links"><h2>Студ�
 
 export function migrateSiteContent(root, slug, revision) {
   // Доповнюємо лише старі версії. Після публікації редактор може прибрати цей блок.
+  if (slug === 'life' && Number(revision || 0) <= 1) addCollegeStories(root);
   if (slug !== 'index' || revision > 4 || root.querySelector('.quick-links')) return;
   root.querySelector('.hero')?.after(siteFragment(quickLinks));
 }

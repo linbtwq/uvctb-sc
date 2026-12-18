@@ -38,21 +38,25 @@
         <button id="tutorial-open" type="button">? Навчання</button><button id="commands-open" type="button" title="Ctrl+K">Команди</button><button id="training-stop" type="button" hidden>Завершити тренування</button><span id="draft-status" role="status"></span>
       </div>
       <div class="cms-editor-grid">
-        <div class="admin-panel">
-          <button id="mobile-close" type="button">Закрити налаштування ×</button>
+        <div class="admin-panel" id="cms-inspector" data-panel="edit">
+          <div class="mobile-inspector-header"><div class="inspector-switch" aria-label="Дії з відкритою сторінкою"><button type="button" data-inspector-panel="edit" aria-pressed="true">Редагувати</button><button type="button" data-inspector-panel="add" aria-pressed="false">Додати</button><button type="button" data-inspector-panel="page" aria-pressed="false">Сторінка</button></div><button id="mobile-close" type="button" aria-label="Закрити налаштування">×</button></div>
+          <div class="inspector-pane" data-pane="page">
           <label id="title-label">Заголовок вкладки<input id="page-title" maxlength="160"></label>
           <label id="shell-label" hidden>Частина оформлення<select id="shell-part"><option value="brand">Назва й логотип</option><option value="nav">Головне меню</option><option value="footer">Підвал</option></select></label>
-          <h2 class="studio-heading">Додати на сторінку</h2><div id="studio-catalog"></div><label hidden>Що додати?<select id="add-kind">
+          </div>
+          <div class="inspector-pane" data-pane="add"><h2 class="studio-heading">Додати на сторінку</h2><div id="studio-catalog"></div><label hidden>Що додати?<select id="add-kind">
             <option value="news">Новина</option><option value="section">Розділ</option><option value="heading">Заголовок</option><option value="text">Текст</option><option value="person">Учасник студради</option><option value="document">Документ</option><option value="link">Посилання</option><option value="photo">Фото</option><option value="gallery">Фотогалерея</option><option value="columns">Три колонки</option><option value="button">Кнопка</option>
           </select></label>
-          <div class="admin-actions">
-            <button class="filter" id="add-item" type="button" hidden>Додати</button>
+          <button class="filter" id="add-item" type="button" hidden>Додати</button></div>
+          <div class="inspector-pane" data-pane="edit">
+            <h2 class="studio-heading">Редагування</h2><p id="selection-help"></p>
+            <div id="selection-empty" hidden><button class="filter" type="button" id="select-on-canvas">Вибрати на сторінці</button><button class="filter" type="button" data-inspector-panel="add">Додати блок</button></div>
+            <details class="inspector-operations"><summary>Дії з блоком</summary><div class="admin-actions">
             <button class="filter" id="duplicate-item" type="button">Дублювати</button>
             <button class="filter" id="move-up" type="button" aria-label="Перемістити вище">↑ Вище</button>
             <button class="filter" id="move-down" type="button" aria-label="Перемістити нижче">↓ Нижче</button>
             <button class="filter" id="delete-item" type="button">Видалити</button>
-          </div>
-          <h2 class="studio-heading">Редагування</h2><p id="selection-help">Натисніть на текст, фото або картку праворуч.</p><div id="photo-fields" hidden><h3 id="photo-current">Фотографія</h3><button id="photo-replace" type="button">Замінити фото</button><p>Оберіть зображення з пристрою.</p></div><div id="person-fields" hidden></div><div id="document-fields" hidden></div><div id="news-fields" hidden></div><div id="studio-inspector" class="designer-settings"></div><label hidden>Елемент<select id="item-select"><option value="">Виберіть на сторінці</option></select></label>
+          </div></details><div id="photo-fields" hidden><h3 id="photo-current">Фотографія</h3><button id="photo-replace" type="button">Замінити фото</button><p>Оберіть зображення з пристрою.</p></div><div id="person-fields" hidden></div><div id="document-fields" hidden></div><div id="news-fields" hidden></div><div id="studio-inspector" class="designer-settings"></div><label hidden>Елемент<select id="item-select"><option value="">Виберіть на сторінці</option></select></label>
           <label id="item-text-label" hidden>Текст елемента<textarea id="item-text" rows="3"></textarea></label><div id="cms-rich" hidden></div>
           <label id="item-link-label" hidden>Адреса посилання<input id="item-link" type="text"></label>
           <label id="item-alt-label" hidden>Опис фотографії<input id="item-alt" type="text"></label>
@@ -61,9 +65,10 @@
             <label>Розмітка<textarea id="source-html" rows="12" spellcheck="false"></textarea></label>
             <button class="filter" id="apply-source" type="button">Застосувати розмітку</button>
           </details>
+          </div>
         </div>
         <div class="cms-preview">
-          <p class="cms-help">Натисніть на елемент, щоб змінити його. Двічі натисніть на текст, щоб редагувати прямо тут. Перетягуйте блоки за ручку ⠿. Для точного переміщення використовуйте стрілки ↑ ↓.</p>
+          <p class="cms-help">Натисніть на текст, фото або картку, щоб змінити їх.</p>
           <div id="cms-canvas"></div>
         </div>
       </div>

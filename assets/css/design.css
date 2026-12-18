@@ -108,3 +108,24 @@ h3{font-size:clamp(19px,1.95vw,25px)}
   #cms-mobile-actions{z-index:91}
   .sr-inspector-open .cms-editor-grid>.admin-panel{bottom:calc(57px + env(safe-area-inset-bottom));max-height:calc(76dvh - env(safe-area-inset-bottom))}
 }
+.mobile-inspector-header{display:none}
+.inspector-operations{margin:12px 0}
+.inspector-operations summary{cursor:pointer;font-weight:750}
+@media(max-width:850px){
+  #cms-inspector{overscroll-behavior:contain}
+  .mobile-inspector-header{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:2;background:var(--surface);padding:4px 0 9px}
+  .inspector-switch{display:flex;gap:4px;min-width:0}
+  .inspector-switch button,#cms-inspector #mobile-close{width:auto;min-height:39px;font:750 12px/1.15 var(--display);border:1px solid var(--line);border-radius:9px;padding:5px 8px;background:var(--surface)}
+  .inspector-switch button[aria-pressed=true]{color:white;background:var(--violet);border-color:var(--violet)}
+  #cms-inspector #mobile-close{min-width:39px;font-size:19px}
+  #cms-inspector[data-panel=edit] .inspector-pane:not([data-pane=edit]),
+  #cms-inspector[data-panel=add] .inspector-pane:not([data-pane=add]),
+  #cms-inspector[data-panel=page] .inspector-pane:not([data-pane=page]){display:none}
+  #cms-inspector .inspector-operations{margin:12px 0}
+  #cms-inspector #selection-empty:not([hidden]){display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+  #cms-inspector [data-pane=edit]{display:flex;flex-direction:column}
+  #cms-inspector .inspector-operations{order:2}
+}
+
+.college-story-source{display:block;margin-top:12px;color:var(--violet);font-weight:750}
+.card .college-photo-contain{object-fit:contain}
