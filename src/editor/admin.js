@@ -326,6 +326,7 @@ async function startAuth() {
   api.onAuthStateChanged(api.auth, async user => {
     const check = ++authCheck;
     workspace.hidden = true;
+    document.querySelector('#news-mobile-actions').hidden = true;
     document.querySelector('#cms-link').hidden = true;
     editorReady = false;
     options.hidden = Boolean(user);
@@ -351,6 +352,8 @@ async function startAuth() {
       }
       editorReady = true;
       workspace.hidden = false;
+      document.querySelector('#news-mobile-actions').hidden = false;
+      if (location.hash === '#editor') form.scrollIntoView({ block: 'start' });
       document.querySelector('#cms-link').hidden = false;
       status.textContent = 'Вхід виконано: ' + (user.email || user.phoneNumber);
       await refreshRecords();
@@ -426,3 +429,15 @@ async function startAuth() {
     }
   });
 }
+
+const mobilePublish = document.querySelector('#mobile-news-publish');
+const newsSubmit = form.querySelector('[type=submit]');
+document.querySelector('#mobile-new-record').onclick = () => document.querySelector('#new-record').click();
+document.querySelector('#mobile-news-photo').onclick = () => {
+  if (!editorReady || busy) return;
+  form.scrollIntoView({ block: 'start' });
+  fields.upload.click();
+};
+mobilePublish.onclick = () => { if (editorReady && !busy) form.requestSubmit(newsSubmit); };
+new MutationObserver(() => { mobilePublish.disabled = newsSubmit.disabled; })
+  .observe(newsSubmit, { attributes: true, attributeFilter: ['disabled'] });

@@ -81,3 +81,30 @@ h3{font-size:clamp(19px,1.95vw,25px)}
 .studio-type-area :is(h2,h3){font-size:1.25rem}.studio-type-area a{color:var(--violet);text-decoration:underline}
 .sr-pad-small{padding:12px!important}.sr-pad-medium{padding:24px!important}.sr-pad-large{padding:clamp(24px,6vw,64px)!important}
 .sr-shadow-none{box-shadow:none!important}.sr-shadow-light{box-shadow:0 8px 22px #29185016!important}.sr-shadow-deep{box-shadow:0 16px 45px #29185028!important}
+
+.sector-contact{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:10px 0 19px}
+.sector-contact p a{font-weight:800;color:var(--violet);text-decoration:underline;text-underline-offset:3px}
+.sector-contact .filter{text-decoration:none}
+.mobile-actions{display:none}
+@media(max-width:850px){
+  .mobile-actions:not([hidden]){
+    position:fixed;inset:auto 0 0;z-index:82;display:flex;gap:5px;
+    padding:7px max(7px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));
+    background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 22px #28194f12
+  }
+  .mobile-actions :is(a,button){
+    flex:1 1 0;min-width:0;min-height:43px;display:flex;align-items:center;justify-content:center;text-align:center;
+    white-space:normal;border:1px solid var(--line);border-radius:9px;background:var(--surface);
+    color:var(--ink);font:750 12px/1.15 var(--display);padding:5px;cursor:pointer
+  }
+  .mobile-actions .primary{color:white;background:var(--violet);border-color:var(--violet)}
+  .mobile-actions button:disabled{opacity:.5;cursor:default}
+  body:has(.mobile-actions:not([hidden])){padding-bottom:calc(59px + env(safe-area-inset-bottom))}
+  body:has(#cms-mobile-actions:not([hidden])) #mobile-inspector{position:static;display:flex;color:var(--ink);background:var(--surface);box-shadow:none}
+  #admin-workspace #editor{scroll-margin-top:14px}
+  #admin-workspace #editor button[type=submit]{display:none}
+}
+@media(max-width:850px){
+  #cms-mobile-actions{z-index:91}
+  .sr-inspector-open .cms-editor-grid>.admin-panel{bottom:calc(57px + env(safe-area-inset-bottom));max-height:calc(76dvh - env(safe-area-inset-bottom))}
+}

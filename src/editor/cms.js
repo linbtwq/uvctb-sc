@@ -421,6 +421,7 @@ async function init() {
     const attempt = ++check;
     authorized = false;
     workspace.hidden = true;
+    by('cms-mobile-actions').hidden = true;
     by('studio-login').hidden = !!user;
     by('logout').hidden = !user;
     by('account-name').textContent = user?.displayName || user?.email || '';
@@ -433,6 +434,7 @@ async function init() {
       await refreshPages();
       if (attempt !== check) return;
       workspace.hidden = false;
+      by('cms-mobile-actions').hidden = false;
       const requested = new URLSearchParams(location.search).get('page');
       await openPage([...pageSelect.options].some(o=>o.value===requested) ? requested : 'index');
     } catch (error) {
@@ -1004,3 +1006,25 @@ function showUserTemplates() {
     }));
   }
 }
+
+const mobileSitePublish = by('mobile-site-publish');
+const sitePublish = by('publish-page');
+mobileSitePublish.onclick = () => sitePublish.click();
+new MutationObserver(() => { mobileSitePublish.disabled = sitePublish.disabled; })
+  .observe(sitePublish, { attributes: true, attributeFilter: ['disabled'] });
+
+by('mobile-site-photo').onclick = () => {
+  if (!authorized || busy) return;
+  const target = selected?.matches('img') ? selected : selected?.querySelector('img');
+  if (target) { openPhotoDialog(target); return; }
+  const content = showStudioDialog('Оберіть фотографію');
+  for (const photo of canvas.querySelectorAll('img:not(.studio-person-preview)')) {
+    const title = photo.closest('.person')?.querySelector('h3')?.textContent?.trim() || photo.alt || 'Фотографія';
+    content.append(plainButton(title, () => {
+      by('studio-dialog').close();
+      selectItem(photo);
+      openPhotoDialog(photo);
+    }));
+  }
+  if (!content.children.length) content.textContent = 'На сторінці ще немає фото. Додайте його через панель редагування.';
+};

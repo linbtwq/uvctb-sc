@@ -125,6 +125,8 @@ export const removeNews=async()=>write('list',[]);
   await p.getByRole('button',{name:'Опублікувати',exact:true}).click();
   await p.getByText('Опубліковано на сайті.',{exact:true}).waitFor();
   await p.goto(base+'life.html');
+  await p.locator('#study .sector-contact').getByRole('link',{name:'Дмитро Костюк'}).waitFor();
+  assert.equal(await p.locator('#study .sector-contact').getByRole('link',{name:/Запропонувати ідею/}).getAttribute('href'),'contact.html');
   await p.getByRole('link',{name:/Тестова новина/}).click();
   await p.getByText('Повний текст',{exact:true}).waitFor();
   for(const width of [360,390,768,1024,1440,1920]){

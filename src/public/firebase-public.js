@@ -1,3 +1,4 @@
+import { mountSectorCards } from './site-sectors.js';
 import { mountDirectory } from './site-directory.js';
 import { siteReady } from './site-public.js';
 import { configured, fetchNews, fetchArticle } from '../firebase/firebase-news.js';
@@ -65,5 +66,8 @@ renderFirebaseNews().catch(() => {
     if (notice) notice.textContent = 'Не вдалося завантажити публікацію. Оновіть сторінку.';
   }
 }).finally(() => {
-  if (location.pathname.endsWith('/life.html')) mountDirectory(document.querySelector('[data-site-page]'), 'life');
+  if (!location.pathname.endsWith('/life.html')) return;
+  const root = document.querySelector('[data-site-page]');
+  mountDirectory(root, 'life');
+  mountSectorCards(root);
 });
