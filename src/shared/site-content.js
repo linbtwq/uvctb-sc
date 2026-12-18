@@ -71,7 +71,7 @@ export function applyDesign(root) {
   }
 }
 
-const quickLinks = '<section class="wrap section home-resources" id="quick-links"><h2>Корисні посилання</h2><div class="quick-links"><a href="life.html">Студентське життя ↗</a><a href="documents.html">Документи ↗</a><a href="contact.html">Зворотний зв’язок ↗</a><a href="https://svitlo.rixxieq.com/" target="_blank" rel="noopener noreferrer">Світло в Умані ↗</a></div></section>';
+const quickLinks = '<section class="wrap section home-resources" id="quick-links"><h2>Корисні посилання</h2><div class="quick-links"><a href="life.html">Студентське життя ↗</a><a href="documents.html">Документи ↗</a><a href="contact.html">Зворотний зв’язок ↗</a></div></section>';
 
 export function migrateSiteContent(root, slug, revision) {
   // Доповнюємо лише старі версії. Після публікації редактор може прибрати цей блок.
@@ -79,11 +79,6 @@ export function migrateSiteContent(root, slug, revision) {
   if (slug !== 'index' || Number(revision || 0) > 11) return;
   const links = root.querySelector('.quick-links');
   if (!links) root.querySelector('.hero')?.after(siteFragment(quickLinks));
-  else {
-    links.closest('section')?.classList.add('home-resources');
-    if (!links.querySelector('a[href="https://svitlo.rixxieq.com/"]')) {
-      links.append(siteFragment('<a href="https://svitlo.rixxieq.com/" target="_blank" rel="noopener noreferrer">Світло в Умані ↗</a>'));
-    }
-  }
+  else links.closest('section')?.classList.add('home-resources');
   addHomeCollegeStories(root);
 }

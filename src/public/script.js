@@ -36,34 +36,3 @@ document.addEventListener('click', event => {
   viewer.querySelector('p').textContent = thumbnail.alt;
   viewer.showModal();
 });
-
-const svitloUrl = 'https://svitlo.rixxieq.com/';
-let svitloDialog;
-
-function buildSvitloDialog() {
-  const dialog = document.createElement('dialog');
-  dialog.className = 'svitlo-dialog';
-  dialog.setAttribute('aria-labelledby', 'svitlo-title');
-  dialog.innerHTML = `
-    <header class="svitlo-dialog-header">
-      <h2 id="svitlo-title">Світло в Умані</h2>
-      <form method="dialog"><button type="submit" class="filter" aria-label="Закрити" autofocus>×</button></form>
-    </header>
-    <img src="assets/svitlo-uman.webp" width="2560" height="1440" alt="Умань: де світло? Ілюстрація інтерактивної мапи відключень">
-    <div class="svitlo-dialog-actions"><a class="pill primary" href="${svitloUrl}" target="_blank" rel="noopener noreferrer">Перейти на сайт ↗</a></div>`;
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog || event.target.closest('.svitlo-dialog-actions a')) dialog.close();
-  });
-  document.body.append(dialog);
-  return dialog;
-}
-
-document.addEventListener('click', event => {
-  const link = event.target.closest('a[href]');
-  if (!link || link.href !== svitloUrl || link.closest('.svitlo-dialog')
-    || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
-    || typeof HTMLDialogElement === 'undefined' || typeof HTMLDialogElement.prototype.showModal !== 'function') return;
-  event.preventDefault();
-  svitloDialog ??= buildSvitloDialog();
-  if (!svitloDialog.open) svitloDialog.showModal();
-});
